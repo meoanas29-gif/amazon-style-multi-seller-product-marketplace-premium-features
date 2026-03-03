@@ -1,0 +1,13 @@
+{
+  "frontend/src/pages/seller/SellerProductsPage.tsx": "Seller products management page displaying all products for the current seller with edit, publish/unpublish controls, and product creation dialog, with proper null-safety for principal access.",
+  "frontend/src/pages/seller/SellerOrdersPage.tsx": "Seller orders page showing all orders containing products from the current seller's store with order details and status.",
+  "frontend/src/pages/admin/AdminDashboardPage.tsx": "Admin dashboard with marketplace metrics cards and tabbed views for managing all products and sellers with disable actions.",
+  "frontend/src/components/seller/ProductEditorDialog.tsx": "Dialog component for creating and editing products with form validation for name, description, price, category, image URL, and stock.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog for first-time user profile setup collecting name, email, and address with non-dismissible behavior.",
+  "frontend/src/components/layout/Footer.tsx": "Application footer with navigation links, category shortcuts using proper TanStack Router params, and caffeine.ai attribution.",
+  "frontend/src/components/products/ProductCard.tsx": "Reusable product card component with image, details, rating display, wishlist toggle, and add-to-cart functionality with proper null checks.",
+  "frontend/src/pages/ProductDetailsPage.tsx": "Product details page with image gallery, pricing, reviews, store info, and add-to-cart/wishlist actions with proper undefined checks for ratings.",
+  "frontend/index.css": "Global styles with warm amber/stone OKLCH color palette for light and dark modes avoiding blue/purple tones.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query, Internet Identity provider, and renders the root App component with correct relative CSS import path.",
+  "frontend/src/index.css": "Global styles with warm amber/stone OKLCH color palette for light and dark modes avoiding blue/purple tones, now correctly located in src directory."
+}

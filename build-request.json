@@ -1,0 +1,259 @@
+{
+  "kind": "build_request",
+  "title": "Amazon-style multi-seller product marketplace (premium features)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a complete Amazon-style marketplace UI with public browsing (home, categories, product listing, product details) and responsive navigation (search bar, category menu, cart icon, account menu) using React + Tailwind + shadcn components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Anonymous users can browse a home page, category/product listing pages, and a product details page.",
+        "Header includes search input, category access, cart access, and account access.",
+        "Layouts work on mobile and desktop (no horizontal overflow; navigation remains usable)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement Internet Identity authentication flow for buyers and sellers, and show the signed-in principal and role-aware navigation (buyer vs seller) in the UI without modifying any immutable hook files.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "The app displays the signed-in user identity (principal or shortened principal).",
+        "Navigation changes based on whether the user is registered as a seller (seller dashboard link visible only for sellers)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add backend data models and APIs to support multi-seller marketplace entities: user profiles (buyer/seller), seller store profile, products, product images (as URLs or stored references), inventory, orders, and reviews/ratings; persist all data in the single Motoko actor.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods for creating/updating seller profiles and products, listing/searching products, creating orders, and submitting reviews.",
+        "All created entities are persisted across page reloads and canister calls within the same deployment.",
+        "Data is scoped/authorized so only the owning seller can edit their own products and store profile."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create seller dashboard UX: seller onboarding (become a seller), store profile editor, product CRUD (create/edit/publish/unpublish), inventory/price management, and order management views.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user can register as a seller and create/update a store profile.",
+        "Sellers can create products with title, description, price, category, images, and stock quantity.",
+        "Sellers can see a list of orders that include their products and can update order fulfillment status (e.g., pending/processing/shipped/cancelled)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement buyer shopping flow: add-to-cart, cart page (update quantities/remove), checkout form (shipping address), order placement, and order history with order details.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A buyer can add items to a cart from product pages and adjust quantities in the cart.",
+        "Checkout captures a shipping address and creates an order via the backend.",
+        "Buyer can view a list of past orders and open an order details view."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add product discovery features: search by keyword, filter by category and price range, sort (relevance/newest/price), and pagination or infinite loading driven by backend queries.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search returns matching products by title/description.",
+        "Users can apply category + price filters and sorting; results update accordingly.",
+        "Product list supports pagination or infinite loading without freezing the UI."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add product reviews and ratings: buyers can leave a rating + text review for purchased products; product details show average rating and recent reviews; backend enforces one review per buyer per product.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product details displays average rating and a list of reviews.",
+        "Eligible buyers (who have purchased) can submit a review; non-purchasers cannot.",
+        "A buyer cannot create multiple reviews for the same product (can update/replace their review if supported)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add “premium” shopper conveniences: wishlist/favorites, recently viewed products, and saved addresses (per user).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can favorite/unfavorite products and view a wishlist page.",
+        "App tracks and displays a recently viewed list for the current user.",
+        "Users can save and reuse shipping addresses at checkout."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a coherent, distinctive visual theme for the marketplace (not blue/purple): define color palette, typography scale, spacing, and component styling rules and apply consistently across pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent theme (colors, type, buttons, cards, forms).",
+        "Theme avoids blue and purple as primary brand colors.",
+        "UI looks “premium”: clear hierarchy, consistent spacing, and polished empty/loading states."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add standard product/checkout UX states: skeleton loading, empty states, error toasts, form validation, and optimistic UI where safe (React Query).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Lists and details show loading skeletons while fetching.",
+        "Empty states are displayed for no results, empty cart, no orders, no products.",
+        "Forms validate required fields and show inline errors; API errors are shown via toast/alert."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add minimal internal admin capabilities (for the canister controller/admin principal): review reported content, disable products/sellers, and view basic marketplace metrics (counts of users/sellers/products/orders).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An admin-only area is inaccessible to non-admin users.",
+        "Admin can disable (unpublish) a product and/or suspend a seller store.",
+        "Admin dashboard displays basic counts (users, sellers, products, orders)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create and use generated static images as branded assets stored in frontend/public/assets/generated and referenced in the UI (logo, hero banner, category icons, and empty-state illustration).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Amazon products seller website with full primium future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI (no backend image serving).",
+        "Home page includes a hero banner image.",
+        "Brand logo appears in the header and auth/onboarding surfaces."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor; do not introduce additional backend services or databases.",
+    "Do not modify files under frontend/src/components/ui or the immutable hook paths listed in SYSTEM_CONTEXT; compose them from new components instead.",
+    "Do not use Amazon logos, trademarks, or claim affiliation; use generic marketplace branding and allow optional seller-provided product links/URLs if needed.",
+    "All user-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Integrating with Amazon Seller Central, Amazon Product Advertising API, or scraping Amazon listings.",
+    "Real-time chat, push notifications, SMS, email delivery integrations, or WebSocket-based live updates.",
+    "Third-party auth providers other than Internet Identity.",
+    "External database or cloud deployment configuration beyond the standard Internet Computer canister deployment."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Marketplace brand logo (marketplace-logo.dim_512x512.png)",
+      "Wide hero banner illustration with warm premium palette (marketplace-hero.dim_1600x600.png)",
+      "Set of 6 category icons in a consistent line/flat style (category-icons-set.dim_1024x1024.png)",
+      "Empty state illustration for no search results (empty-search.dim_1200x800.png)",
+      "Empty cart illustration (empty-cart.dim_1200x800.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build an Amazon-style products seller marketplace website with premium features."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

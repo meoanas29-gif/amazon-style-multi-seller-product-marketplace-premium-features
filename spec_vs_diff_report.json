@@ -1,0 +1,78 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T10:00:41.782Z",
+  "summary": "Diff adds a substantial marketplace frontend (routing, layout/header with search/categories/cart/account, wishlist/recent links, product cards/filters, reviews UI, seller/admin route guards) and a single-actor Motoko backend with core marketplace data models and some profile/seller APIs. However, the required generated static image assets are not evidenced as added, and an unrequested third-party promotional footer link was introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Create and use generated static images as branded assets stored in frontend/public/assets/generated (logo, hero banner, category icons, empty-state illustrations) and reference them in the UI.",
+      "reason": "UI components reference generated assets (e.g., logo path), but the diff summary does not show any files added under frontend/public/assets/generated. Without those files being added, the requirement is not fully implemented.",
+      "evidence": [
+        "frontend/src/components/branding/BrandLogo.tsx (references /assets/generated/marketplace-logo.dim_512x512.png)",
+        "frontend/src/components/products/ProductCard.tsx (references /assets/generated/empty-search.dim_1200x800.png)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Footer includes an outbound promotional link to caffeine.ai with UTM parameters.",
+      "reason": "BuildRequest does not request third-party promotional links/attribution in the UI; this is additional behavior/content beyond the requested marketplace features.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AccessDeniedScreen.tsx",
+    "frontend/src/components/auth/AuthMenu.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/branding/BrandLogo.tsx",
+    "frontend/src/components/categories/CategoryMenu.tsx",
+    "frontend/src/components/feedback/EmptyState.tsx",
+    "frontend/src/components/feedback/LoadingSkeletons.tsx",
+    "frontend/src/components/guards/AdminOnly.tsx",
+    "frontend/src/components/guards/SellerOnly.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/products/ProductCard.tsx",
+    "frontend/src/components/products/ProductFilters.tsx",
+    "frontend/src/components/reviews/RatingStars.tsx",
+    "frontend/src/components/reviews/ReviewForm.tsx",
+    "frontend/src/components/reviews/ReviewsList.tsx",
+    "frontend/src/components/seller/ProductEditorDialog.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AccountPage.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CategoryPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProductDetailsPage.tsx",
+    "frontend/src/pages/ProductsPage.tsx",
+    "frontend/src/pages/RecentlyViewedPage.tsx",
+    "frontend/src/pages/WishlistPage.tsx",
+    "frontend/src/pages/admin/AdminDashboardPage.tsx",
+    "frontend/src/pages/orders/OrderDetailsPage.tsx",
+    "frontend/src/pages/orders/OrdersPage.tsx",
+    "frontend/src/pages/seller/SellerDashboardPage.tsx",
+    "frontend/src/pages/seller/SellerOnboardingPage.tsx",
+    "frontend/src/pages/seller/SellerOrdersPage.tsx",
+    "frontend/src/pages/seller/SellerProductsPage.tsx",
+    "frontend/src/state/cart/CartContext.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

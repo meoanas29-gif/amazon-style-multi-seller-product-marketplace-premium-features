@@ -1,0 +1,528 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Premium multi-seller marketplace frontend (React + Tailwind + shadcn)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build public marketplace browsing UI (home, categories, product listing, product details) with responsive header navigation (search, categories, cart, account) using React + Tailwind + shadcn/ui.",
+      "acceptanceCriteria": [
+        "Anonymous users can browse a home page, category/product listing pages, and a product details page.",
+        "Header includes search input, category access, cart access, and account access.",
+        "Layouts work on mobile and desktop (no horizontal overflow; navigation remains usable)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Fix global stylesheet import to point at the existing Tailwind entry (e.g., import from frontend/index.css) and ensure the app bootstraps with React Query + InternetIdentityProvider. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with route wiring for public pages (Home, Product Listing, Product Details, Category views) and shared layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Add responsive page layout (header + main + footer) and compose shadcn/ui layout primitives for consistent spacing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Implement responsive header with brand logo area, search input, category access menu, cart icon/button, and account menu using shadcn/ui (Button, Input, DropdownMenu/Sheet). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement home page with hero banner, featured categories, and product sections (new/featured) using shadcn/ui Card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "create",
+          "description": "Implement product listing page shell with filters/sort controls, results grid, and pagination/infinite-load UI container. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "create",
+          "description": "Implement product details page layout (gallery image, price/stock, add-to-cart, seller/store snippet, reviews preview area). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "create",
+          "description": "Implement category landing/listing view that reuses ProductsPage listing UI with a fixed category filter. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/products/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable product card (image, title, price, rating summary, quick actions) built from shadcn/ui Card/Button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/categories/CategoryMenu.tsx",
+          "operation": "create",
+          "description": "Create category menu component (desktop dropdown + mobile sheet) used by header/category navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement Internet Identity login/logout UX and role-aware navigation (buyer vs seller) showing signed-in principal/name without modifying immutable hook files.",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "The app displays the signed-in user identity (principal or shortened principal).",
+        "Navigation changes based on whether the user is registered as a seller (seller dashboard link visible only for sellers)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthMenu.tsx",
+          "operation": "create",
+          "description": "Create account menu UI that uses the existing useInternetIdentity hook for login/logout, shows user display name (fallback to shortened principal), and clears React Query cache on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Add first-login profile setup dialog (collect at least name; optionally email) shown only when authenticated and no caller profile exists, using shadcn/ui Dialog/Form components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useCurrentUser.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch caller user profile and caller role/admin flag via useActor, with loading states aligned to actor availability (avoid modal flash). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Wire AuthMenu into the header account area and conditionally show seller/admin navigation items based on caller profile (isSeller) and admin flag. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/guards/SellerOnly.tsx",
+          "operation": "create",
+          "description": "Add a lightweight route guard wrapper that blocks seller dashboard routes unless the caller is authenticated and registered as a seller, rendering an access denied screen otherwise. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/guards/AdminOnly.tsx",
+          "operation": "create",
+          "description": "Add an admin-only guard wrapper that blocks admin area routes unless isCallerAdmin() is true, rendering an access denied screen otherwise. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create an access denied screen for unauthorized access attempts (admin/seller routes). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire seller/admin route groups to SellerOnly/AdminOnly guards and ensure navigation destinations exist for buyer/seller flows. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create seller dashboard UX for onboarding (become seller), store profile editing, product management (create/edit/publish/unpublish), inventory/price management, and seller order management views.",
+      "acceptanceCriteria": [
+        "A signed-in user can register as a seller and create/update a store profile.",
+        "Sellers can create products with title, description, price, category, images, and stock quantity.",
+        "Sellers can see a list of orders that include their products and can update order fulfillment status (e.g., pending/processing/shipped/cancelled)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/SellerDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create seller dashboard page with tabs/sections for onboarding, store profile, products, and orders using shadcn/ui Tabs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerOnboardingPage.tsx",
+          "operation": "create",
+          "description": "Implement 'Become a seller' onboarding form calling backend becomeSeller and showing success/next steps. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/seller/StoreProfileForm.tsx",
+          "operation": "create",
+          "description": "Create store profile editor form (name/description) calling updateStoreProfile and showing current store profile. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerProductsPage.tsx",
+          "operation": "create",
+          "description": "Implement seller product list with create/edit actions, publish/unpublish toggles, and basic inventory/price controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/seller/ProductEditorDialog.tsx",
+          "operation": "create",
+          "description": "Create product create/edit dialog with validation (title, description, price, category, image URL, stock) calling createProduct/updateProduct. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerOrdersPage.tsx",
+          "operation": "create",
+          "description": "Implement seller orders list view using getSellerOrders with per-order details panel. (If fulfillment status update is not available in the current backend interface, show status as read-only and surface a clear UI note.) Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useSeller.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for seller actions: becomeSeller, getStoreProfile, updateStoreProfile, getProductsForStore, create/update/publish/unpublish. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register seller dashboard routes and ensure they are reachable only through SellerOnly guard and role-aware navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement buyer shopping flow: cart state, cart page, checkout (shipping address), order placement, and order history/detail views.",
+      "acceptanceCriteria": [
+        "A buyer can add items to a cart from product pages and adjust quantities in the cart.",
+        "Checkout captures a shipping address and creates an order via the backend.",
+        "Buyer can view a list of past orders and open an order details view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/state/cart/CartContext.tsx",
+          "operation": "create",
+          "description": "Create cart state container (add/remove/update quantity, totals) with local persistence (e.g., localStorage) and derived totals for checkout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Implement cart page with quantity steppers, remove actions, empty state, and a proceed-to-checkout CTA using shadcn/ui Table/Card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Implement checkout form capturing shipping address (with option to pick from saved addresses) and placing the order via backend placeOrder. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/orders/OrdersPage.tsx",
+          "operation": "create",
+          "description": "Implement buyer order history list using getUserOrders with empty/loading states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/orders/OrderDetailsPage.tsx",
+          "operation": "create",
+          "description": "Implement order details view using getOrder, showing items, totals, shipping address, and status. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useOrders.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for placeOrder, getUserOrders, and getOrder (including error handling for authorization). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Wire add-to-cart action from product details into CartContext and include a cart count indicator in header/cart icon. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Show cart count badge from CartContext and wire cart navigation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes for Cart, Checkout, Orders, and Order Details and ensure navigation links exist. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add product discovery: keyword search, category and price filters, sorting, and pagination/infinite loading driven by backend queries.",
+      "acceptanceCriteria": [
+        "Search returns matching products by title/description.",
+        "Users can apply category + price filters and sorting; results update accordingly.",
+        "Product list supports pagination or infinite loading without freezing the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/search/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create header search bar component that updates listing query state and navigates to product listing results. Use shadcn/ui Input/Button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/products/ProductFilters.tsx",
+          "operation": "create",
+          "description": "Create filters UI (category, min/max price) and sort selector (relevance/newest/price) using shadcn/ui Select/Popover. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useProducts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getAllProducts, getProduct, and searchProducts; include debounced search, filter/sort params, and client-side paging/infinite slicing for smooth UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Wire search/filter/sort controls to backend-driven queries and add pagination/infinite loading UI (e.g., 'Load more' that renders results in chunks). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Use SearchBar in header and ensure mobile layout remains usable (e.g., collapse into sheet). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add product reviews/ratings UI: display average rating and reviews on product details; allow eligible buyers to submit a rating + text review with backend-enforced constraints.",
+      "acceptanceCriteria": [
+        "Product details displays average rating and a list of reviews.",
+        "Eligible buyers (who have purchased) can submit a review; non-purchasers cannot.",
+        "A buyer cannot create multiple reviews for the same product (can update/replace their review if supported)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/reviews/RatingStars.tsx",
+          "operation": "create",
+          "description": "Create reusable star rating display/input component for average rating and user review input. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reviews/ReviewsList.tsx",
+          "operation": "create",
+          "description": "Create reviews list component showing recent reviews with author display (name if available) and timestamps. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reviews/ReviewForm.tsx",
+          "operation": "create",
+          "description": "Create review submission form (rating + comment) calling createReview with inline validation and friendly error handling if the backend rejects (not purchased / already reviewed). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useReviews.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getAverageRating, getReviewsForProduct, and createReview mutation with query invalidation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Wire rating summary + reviews list + review form into product details, showing eligibility messaging based on backend responses. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add premium shopper conveniences: wishlist/favorites, recently viewed products, and saved addresses per user.",
+      "acceptanceCriteria": [
+        "Users can favorite/unfavorite products and view a wishlist page.",
+        "App tracks and displays a recently viewed list for the current user.",
+        "Users can save and reuse shipping addresses at checkout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/marketplace/useWishlist.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for getWishlist, addToWishlist, removeFromWishlist, and keep product cards in sync (optimistic where safe). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useRecentlyViewed.ts",
+          "operation": "create",
+          "description": "Add hooks for getRecentlyViewed and mutation to addToRecentlyViewed triggered when opening product details. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WishlistPage.tsx",
+          "operation": "create",
+          "description": "Implement wishlist page showing favorited products with remove actions and empty state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RecentlyViewedPage.tsx",
+          "operation": "create",
+          "description": "Implement recently viewed page showing the current user's recently viewed products. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/addresses/SavedAddressPicker.tsx",
+          "operation": "create",
+          "description": "Create saved address picker component for checkout that reads from current user profile savedAddresses. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/addresses/SavedAddressesManager.tsx",
+          "operation": "create",
+          "description": "Create UI to add/remove saved addresses and persist by calling saveCallerUserProfile with updated savedAddresses. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AccountPage.tsx",
+          "operation": "create",
+          "description": "Create a simple account page with sections for saved addresses and premium conveniences navigation (wishlist/recently viewed). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Call addToRecentlyViewed when product details loads successfully and add wishlist toggle control. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Integrate SavedAddressPicker and allow selecting a saved address to populate the shipping address field; optionally prompt to save a new address after successful order placement. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes for Wishlist, Recently Viewed, and Account (saved addresses) and add navigation links (account menu). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Apply a distinctive premium visual theme (avoid blue/purple) with consistent palette, typography, spacing, and component styling across the app.",
+      "acceptanceCriteria": [
+        "All pages share a consistent theme (colors, type, buttons, cards, forms).",
+        "Theme avoids blue and purple as primary brand colors.",
+        "UI looks “premium”: clear hierarchy, consistent spacing, and polished empty/loading states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Update CSS variable palette to a warm premium theme (e.g., amber/stone/emerald accents) and define consistent base typography/spacing defaults while staying compatible with shadcn/ui tokens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme extensions if needed (container, typography scale, shadows) to support the new premium theme consistently. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent page gutters, max widths, section spacing, and premium surface styling (cards, separators) so all pages feel cohesive. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add standard UX states: skeleton loading, empty states, error toasts, form validation, and optimistic UI where safe using React Query.",
+      "acceptanceCriteria": [
+        "Lists and details show loading skeletons while fetching.",
+        "Empty states are displayed for no results, empty cart, no orders, no products.",
+        "Forms validate required fields and show inline errors; API errors are shown via toast/alert."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/feedback/LoadingSkeletons.tsx",
+          "operation": "create",
+          "description": "Create shared skeleton components for product grids, product details, and tables using shadcn/ui Skeleton. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create reusable empty state component (title, description, optional illustration, CTA) for cart/orders/search results. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/AppToaster.tsx",
+          "operation": "create",
+          "description": "Add a global toast/toaster wrapper using shadcn/ui toast facilities (or the configured shadcn-compatible toaster) and expose a small helper for consistent error messaging. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Mount the global AppToaster and ensure pages consistently show loading/empty/error states and use toasts for mutation failures. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Add skeleton loading, empty results state, and non-blocking incremental rendering for pagination/infinite-load. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Add skeleton loading for product details and graceful errors (not found / disabled) with toasts and fallback UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Add empty cart state, inline validation for quantity updates, and toast on any unexpected errors. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add form validation (required shipping address, non-empty cart) and toast/inline errors for backend failures. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/queryKeys.ts",
+          "operation": "create",
+          "description": "Centralize React Query keys for products/orders/reviews/profile to ensure consistent invalidation and support optimistic updates safely. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add an admin-only UI area for metrics and moderation actions (disable products/sellers), protected from non-admin users.",
+      "acceptanceCriteria": [
+        "An admin-only area is inaccessible to non-admin users.",
+        "Admin can disable (unpublish) a product and/or suspend a seller store.",
+        "Admin dashboard displays basic counts (users, sellers, products, orders)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard with tabs for Metrics, Products, Sellers, and (optional) Reports, using shadcn/ui Tabs/Table. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/marketplace/useAdmin.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for isCallerAdmin, getMarketplaceMetrics, getAllProducts, getAllStores, disableProduct, and disableSeller. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/MetricsCards.tsx",
+          "operation": "create",
+          "description": "Create metric cards display for users/sellers/products/orders/active products using shadcn/ui Card. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminProductsTable.tsx",
+          "operation": "create",
+          "description": "Create admin products table with disable action calling disableProduct and reflecting disabled/unpublished states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminSellersTable.tsx",
+          "operation": "create",
+          "description": "Create admin sellers table with suspend action calling disableSeller and showing store active state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register admin routes and wrap them with AdminOnly guard; add admin link in navigation only when caller is admin. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Wire generated static brand images (logo, hero, category icons, empty state illustrations) from frontend/public/assets/generated into the UI as branded assets.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI (no backend image serving).",
+        "Home page includes a hero banner image.",
+        "Brand logo appears in the header and auth/onboarding surfaces."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/branding/BrandLogo.tsx",
+          "operation": "create",
+          "description": "Create a brand logo component that renders the static image at frontend/public/assets/generated/marketplace-logo.dim_512x512.png and is used in header and auth/profile setup surfaces. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add hero banner rendering using frontend/public/assets/generated/marketplace-hero.dim_1600x600.png and incorporate category icon set frontend/public/assets/generated/category-icons-set.dim_1024x1024.png in the categories section. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Replace any text-only branding with BrandLogo using frontend/public/assets/generated/marketplace-logo.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "modify",
+          "description": "Include BrandLogo on profile setup/auth surfaces using frontend/public/assets/generated/marketplace-logo.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/EmptyState.tsx",
+          "operation": "modify",
+          "description": "Support optional illustration prop and wire search/cart empty illustrations: frontend/public/assets/generated/empty-search.dim_1200x800.png and frontend/public/assets/generated/empty-cart.dim_1200x800.png in relevant pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Use EmptyState with frontend/public/assets/generated/empty-search.dim_1200x800.png when no search results are found. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Use EmptyState with frontend/public/assets/generated/empty-cart.dim_1200x800.png when cart is empty. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

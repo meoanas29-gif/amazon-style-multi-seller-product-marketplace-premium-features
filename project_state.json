@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build an Amazon products seller website with full premium features.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Marketplace brand logo (marketplace-logo.dim_512x512.png)\n- Wide hero banner illustration with warm premium palette (marketplace-hero.dim_1600x600.png)\n- Set of 6 category icons in a consistent line/flat style (category-icons-set.dim_1024x1024.png)\n- Empty state illustration for no search results (empty-search.dim_1200x800.png)\n- Empty cart illustration (empty-cart.dim_1200x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-complete-amazon-style-marketplace-ui-with-public-browsing-home-categories-product-listing-product-details-and-responsive-navigation-search-bar-category-menu-cart-icon-account-menu-using-react-tailwind-shadcn-components",
+      "title": "Create a complete Amazon-style marketplace UI with public browsing (home, categories, product listing, product details) and responsive navigation (search bar, category menu, cart icon, account menu) using React + Tailwind + shadcn components.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-authentication-flow-for-buyers-and-sellers-and-show-the-signed-in-principal-and-role-aware-navigation-buyer-vs-seller-in-the-ui-without-modifying-any-immutable-hook-files",
+      "title": "Implement Internet Identity authentication flow for buyers and sellers, and show the signed-in principal and role-aware navigation (buyer vs seller) in the UI without modifying any immutable hook files.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-seller-dashboard-ux-seller-onboarding-become-a-seller-store-profile-editor-product-crud-create-edit-publish-unpublish-inventory-price-management-and-order-management-views",
+      "title": "Create seller dashboard UX: seller onboarding (become a seller), store profile editor, product CRUD (create/edit/publish/unpublish), inventory/price management, and order management views.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-buyer-shopping-flow-add-to-cart-cart-page-update-quantities-remove-checkout-form-shipping-address-order-placement-and-order-history-with-order-details",
+      "title": "Implement buyer shopping flow: add-to-cart, cart page (update quantities/remove), checkout form (shipping address), order placement, and order history with order details.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-product-discovery-features-search-by-keyword-filter-by-category-and-price-range-sort-relevance-newest-price-and-pagination-or-infinite-loading-driven-by-backend-queries",
+      "title": "Add product discovery features: search by keyword, filter by category and price range, sort (relevance/newest/price), and pagination or infinite loading driven by backend queries.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-product-reviews-and-ratings-buyers-can-leave-a-rating-text-review-for-purchased-products-product-details-show-average-rating-and-recent-reviews-backend-enforces-one-review-per-buyer-per-product",
+      "title": "Add product reviews and ratings: buyers can leave a rating + text review for purchased products; product details show average rating and recent reviews; backend enforces one review per buyer per product.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-premium-shopper-conveniences-wishlist-favorites-recently-viewed-products-and-saved-addresses-per-user",
+      "title": "Add “premium” shopper conveniences: wishlist/favorites, recently viewed products, and saved addresses (per user).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-distinctive-visual-theme-for-the-marketplace-not-blue-purple-define-color-palette-typography-scale-spacing-and-component-styling-rules-and-apply-consistently-across-pages",
+      "title": "Add a coherent, distinctive visual theme for the marketplace (not blue/purple): define color palette, typography scale, spacing, and component styling rules and apply consistently across pages.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-standard-product-checkout-ux-states-skeleton-loading-empty-states-error-toasts-form-validation-and-optimistic-ui-where-safe-react-query",
+      "title": "Add standard product/checkout UX states: skeleton loading, empty states, error toasts, form validation, and optimistic UI where safe (React Query).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-minimal-internal-admin-capabilities-for-the-canister-controller-admin-principal-review-reported-content-disable-products-sellers-and-view-basic-marketplace-metrics-counts-of-users-sellers-products-orders",
+      "title": "Add minimal internal admin capabilities (for the canister controller/admin principal): review reported content, disable products/sellers, and view basic marketplace metrics (counts of users/sellers/products/orders).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-use-generated-static-images-as-branded-assets-stored-in-frontend-public-assets-generated-and-referenced-in-the-ui-logo-hero-banner-category-icons-and-empty-state-illustration",
+      "title": "Create and use generated static images as branded assets stored in frontend/public/assets/generated and referenced in the UI (logo, hero banner, category icons, and empty-state illustration).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create an Amazon products seller website with full premium features.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add backend data models and APIs to support multi-seller marketplace entities: user profiles (buyer/seller), seller store profile, products, product images (as URLs or stored references), inventory, orders, and reviews/ratings; persist all data in the single Motoko actor.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Amazon-style multi-seller product marketplace (premium features)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

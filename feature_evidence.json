@@ -1,0 +1,266 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-complete-amazon-style-marketplace-ui-with-public-browsing-home-categories-product-listing-product-details-and-responsive-navigation-search-bar-category-menu-cart-icon-account-menu-using-react-tailwind-shadcn-components",
+      "featureTitle": "Create a complete Amazon-style marketplace UI with public browsing (home, categories, product listing, product details) and responsive navigation (search bar, category menu, cart icon, account menu) using React + Tailwind + shadcn components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/categories/CategoryMenu.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/products/ProductCard.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-authentication-flow-for-buyers-and-sellers-and-show-the-signed-in-principal-and-role-aware-navigation-buyer-vs-seller-in-the-ui-without-modifying-any-immutable-hook-files",
+      "featureTitle": "Implement Internet Identity authentication flow for buyers and sellers, and show the signed-in principal and role-aware navigation (buyer vs seller) in the UI without modifying any immutable hook files.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx",
+        "frontend/src/components/auth/AuthMenu.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/guards/AdminOnly.tsx",
+        "frontend/src/components/guards/SellerOnly.tsx",
+        "frontend/src/components/layout/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-seller-dashboard-ux-seller-onboarding-become-a-seller-store-profile-editor-product-crud-create-edit-publish-unpublish-inventory-price-management-and-order-management-views",
+      "featureTitle": "Create seller dashboard UX: seller onboarding (become a seller), store profile editor, product CRUD (create/edit/publish/unpublish), inventory/price management, and order management views.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/seller/ProductEditorDialog.tsx",
+        "frontend/src/pages/seller/SellerDashboardPage.tsx",
+        "frontend/src/pages/seller/SellerOnboardingPage.tsx",
+        "frontend/src/pages/seller/SellerOrdersPage.tsx",
+        "frontend/src/pages/seller/SellerProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-buyer-shopping-flow-add-to-cart-cart-page-update-quantities-remove-checkout-form-shipping-address-order-placement-and-order-history-with-order-details",
+      "featureTitle": "Implement buyer shopping flow: add-to-cart, cart page (update quantities/remove), checkout form (shipping address), order placement, and order history with order details.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/orders/OrderDetailsPage.tsx",
+        "frontend/src/pages/orders/OrdersPage.tsx",
+        "frontend/src/state/cart/CartContext.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-product-discovery-features-search-by-keyword-filter-by-category-and-price-range-sort-relevance-newest-price-and-pagination-or-infinite-loading-driven-by-backend-queries",
+      "featureTitle": "Add product discovery features: search by keyword, filter by category and price range, sort (relevance/newest/price), and pagination or infinite loading driven by backend queries.",
+      "files": [
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/products/ProductFilters.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-product-reviews-and-ratings-buyers-can-leave-a-rating-text-review-for-purchased-products-product-details-show-average-rating-and-recent-reviews-backend-enforces-one-review-per-buyer-per-product",
+      "featureTitle": "Add product reviews and ratings: buyers can leave a rating + text review for purchased products; product details show average rating and recent reviews; backend enforces one review per buyer per product.",
+      "files": [
+        "frontend/src/components/reviews/RatingStars.tsx",
+        "frontend/src/components/reviews/ReviewForm.tsx",
+        "frontend/src/components/reviews/ReviewsList.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-premium-shopper-conveniences-wishlist-favorites-recently-viewed-products-and-saved-addresses-per-user",
+      "featureTitle": "Add “premium” shopper conveniences: wishlist/favorites, recently viewed products, and saved addresses (per user).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AccountPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/RecentlyViewedPage.tsx",
+        "frontend/src/pages/WishlistPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-distinctive-visual-theme-for-the-marketplace-not-blue-purple-define-color-palette-typography-scale-spacing-and-component-styling-rules-and-apply-consistently-across-pages",
+      "featureTitle": "Add a coherent, distinctive visual theme for the marketplace (not blue/purple): define color palette, typography scale, spacing, and component styling rules and apply consistently across pages.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-standard-product-checkout-ux-states-skeleton-loading-empty-states-error-toasts-form-validation-and-optimistic-ui-where-safe-react-query",
+      "featureTitle": "Add standard product/checkout UX states: skeleton loading, empty states, error toasts, form validation, and optimistic UI where safe (React Query).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/feedback/EmptyState.tsx",
+        "frontend/src/components/feedback/LoadingSkeletons.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-minimal-internal-admin-capabilities-for-the-canister-controller-admin-principal-review-reported-content-disable-products-sellers-and-view-basic-marketplace-metrics-counts-of-users-sellers-products-orders",
+      "featureTitle": "Add minimal internal admin capabilities (for the canister controller/admin principal): review reported content, disable products/sellers, and view basic marketplace metrics (counts of users/sellers/products/orders).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-use-generated-static-images-as-branded-assets-stored-in-frontend-public-assets-generated-and-referenced-in-the-ui-logo-hero-banner-category-icons-and-empty-state-illustration",
+      "featureTitle": "Create and use generated static images as branded assets stored in frontend/public/assets/generated and referenced in the UI (logo, hero banner, category icons, and empty-state illustration).",
+      "files": [
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/branding/BrandLogo.tsx",
+        "frontend/src/components/feedback/EmptyState.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
